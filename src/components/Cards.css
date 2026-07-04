@@ -1,0 +1,137 @@
+.analog-card {
+  background-color: var(--soft-cream);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.analog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 4px 8px 15px rgba(44, 42, 41, 0.05);
+}
+
+.analog-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.book-card::before {
+  background-color: var(--moss-green);
+}
+
+.salon-card::before {
+  background-color: var(--dark-walnut-brown);
+}
+
+.event-card::before {
+  background-color: var(--warm-lamp-amber);
+}
+
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.card-category {
+  font-size: 0.8rem;
+  color: var(--vermilion-stamp-red);
+  border: 1px solid var(--vermilion-stamp-red);
+  padding: 0.1rem 0.5rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink-black);
+}
+
+.card-author {
+  font-size: 0.9rem;
+  color: var(--dark-walnut-brown);
+  opacity: 0.8;
+}
+
+.card-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-black);
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.card-meta.vertical {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-body {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  flex-grow: 1;
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.staff-note {
+  background-color: var(--old-paper-beige);
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border: none;
+  border-left: 3px solid var(--warm-lamp-amber);
+}
+
+.staff-note-label {
+  font-size: 0.75rem;
+  color: var(--warm-lamp-amber);
+  margin-bottom: 0.25rem;
+}
+
+.etiquette-note {
+  background-color: rgba(193, 67, 46, 0.05);
+  padding: 1rem;
+  border-left: 3px solid var(--vermilion-stamp-red);
+}
+
+.etiquette-label {
+  font-size: 0.75rem;
+  color: var(--vermilion-stamp-red);
+  margin-bottom: 0.25rem;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.detail-row {
+  display: flex;
+  font-size: 0.9rem;
+}
+
+.detail-label {
+  width: 60px;
+  color: var(--dark-walnut-brown);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  color: var(--ink-black);
+}

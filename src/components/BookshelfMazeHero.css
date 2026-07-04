@@ -1,0 +1,232 @@
+.bookshelf-maze-hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--ink-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.bookshelf-layer {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: min(1320px, 125vw);
+  height: 82%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to top, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 36%),
+    repeating-linear-gradient(
+      90deg,
+      var(--old-paper-beige) 0 32px,
+      var(--ink-black) 32px 68px,
+      var(--warm-lamp-amber) 68px 106px,
+      var(--vermilion-stamp-red) 106px 142px,
+      var(--moss-green) 142px 180px,
+      var(--dark-walnut-brown) 180px 218px,
+      var(--soft-cream) 218px 252px
+    );
+  background-size: auto, 252px 100%;
+  border-bottom: 8px solid rgba(20, 18, 17, 0.65);
+  transform: translateX(-50%);
+}
+
+.layer-back {
+  opacity: 0.3;
+  filter: blur(1px);
+  height: 74%;
+  transform: translateX(-50%) scale(0.92);
+}
+
+.layer-front {
+  opacity: 0.68;
+  z-index: 1;
+  box-shadow: inset 2px 0 5px rgba(255, 255, 255, 0.1), inset -2px 0 5px rgba(0, 0, 0, 0.28);
+}
+
+.hero-content-overlay {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 800px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through except on interactive elements */
+}
+
+.bookmark-headline {
+  pointer-events: auto;
+  position: relative;
+  transform-origin: top center;
+  animation: gentleSwing 4s 1.2s infinite ease-in-out alternate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookmark-headline {
+    animation: none;
+  }
+}
+
+.bookmark-thread {
+  width: 2px;
+  height: 60px;
+  background-color: var(--vermilion-stamp-red);
+  margin-bottom: -5px;
+  z-index: 2;
+}
+
+.bookmark-body {
+  background-color: var(--soft-cream);
+  padding: 3rem 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  text-align: center;
+  max-width: 500px;
+  position: relative;
+  border-bottom: 4px solid var(--vermilion-stamp-red);
+}
+
+/* Bookmark ribbon cut */
+.bookmark-body::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 250px solid transparent;
+  border-right: 250px solid transparent;
+  border-top: 20px solid var(--soft-cream);
+}
+
+.hero-title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  color: var(--ink-black);
+}
+
+.hero-subtext {
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--dark-walnut-brown);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.floating-note {
+  position: absolute;
+  background-color: var(--old-paper-beige);
+  padding: 1rem;
+  font-size: 0.9rem;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+  transform: rotate(-5deg);
+  opacity: 0;
+  animation: noteReveal 1s 1s forwards ease-out;
+}
+
+.note-1 {
+  top: 20%;
+  left: 10%;
+}
+
+.note-2 {
+  bottom: 30%;
+  right: 15%;
+  transform: rotate(3deg);
+  animation-delay: 1.5s;
+}
+
+.floating-note span {
+  display: block;
+  font-size: 0.7rem;
+  text-align: right;
+  margin-top: 0.5rem;
+  color: var(--vermilion-stamp-red);
+}
+
+@keyframes noteReveal {
+  to {
+    opacity: 0.9;
+  }
+}
+
+@keyframes gentleSwing {
+  0% {
+    transform: rotate(-1deg) translateY(0);
+  }
+  100% {
+    transform: rotate(1deg) translateY(-5px);
+  }
+}
+
+.reading-timeline-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background-color: var(--dark-walnut-brown);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 20;
+}
+
+.timeline-progress {
+  width: 10%;
+  height: 2px;
+  background-color: var(--vermilion-stamp-red);
+  margin-right: 1rem;
+}
+
+.reading-timeline-strip span {
+  color: var(--soft-cream);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  font-family: sans-serif;
+}
+
+@media (max-width: 768px) {
+  .bookshelf-maze-hero {
+    min-height: 600px;
+  }
+  .layer-back {
+    display: none;
+  }
+  .layer-front {
+    height: 70%;
+    opacity: 0.48;
+  }
+  .bookmark-headline {
+    animation: none;
+  }
+  .hero-title {
+    font-size: 1.5rem;
+  }
+  .bookmark-body {
+    padding: 2rem 1rem;
+    max-width: 90%;
+  }
+  .bookmark-body::after {
+    border-left: 45vw solid transparent;
+    border-right: 45vw solid transparent;
+  }
+  .floating-note {
+    display: none;
+  }
+}

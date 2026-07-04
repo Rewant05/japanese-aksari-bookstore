@@ -1,0 +1,50 @@
+.contact-info {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--dark-walnut-brown);
+}
+
+.required {
+  color: var(--vermilion-stamp-red);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: inherit;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--ink-black);
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--moss-green);
+}
+
+.form-disclaimer {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-top: 1rem;
+}
